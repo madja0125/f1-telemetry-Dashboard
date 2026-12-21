@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>F1 Telemetry Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>F1 TELEMETRY</h1>
+        <span>PERFORMANCE ANALYTICS</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="subtitle">MOTORSPORT DATA ANALYSIS</p>
+            <h2>Formula 1 Performance Dashboard</h2>
+            <p>
+                Analyze driver performance, lap times,
+                speed, throttle and braking data.
+            </p>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <article class="panel">
+                <h3>Season</h3>
+                <p id="season">2025</p>
+            </article>
+
+            <article class="panel">
+                <h3>Grand Prix</h3>
+                <p id="grand-prix">Belgium</p>
+            </article>
+
+            <article class="panel">
+                <h3>Telemetry</h3>
+                <p id="telemetry-status">Awaiting data</p>
+            </article>
+
+        </section>
+
+        <section class="panel">
+            <h3>Dashboard Status</h3>
+            <p id="backend-status">Checking backend...</p>
+        </section>
+
+
+	<section class="panel chart-panel">
+
+   	 <h2>Fastest Lap Comparison</h2>
+
+   	 <p id="chart-status">
+       		 Loading race data...
+   	 </p>
+
+   	 <div id="fastest-lap-chart"></div>
+
+	</section>
+
+	<section class="panel chart-panel">
+
+    <h2>Driver Speed Telemetry</h2>
+
+    <p id="speed-chart-status">
+        Loading telemetry data...
+    </p>
+
+    <div id="driver-speed-chart"></div>
+
+    <label for="driver-select">Select Driver:</label>
+    <select id="driver-select">
+        <option value="VER">Max Verstappen</option>
+        <option value="LEC">Charles Leclerc</option>
+        <option value="HAM">Lewis Hamilton</option>
+        <option value="PIA">Oscar Piastri</option>
+        <option value="NOR">Lando Norris</option>
+        <option value="ALO">Fernando Alonso</option>
+        <option value="RUS">George Russell</option>
+        <option value="SAI">Carlos Sainz</option>
+        <option value="PER">Sergio Perez</option>
+        <option value="HUL">Nico Hülkenberg</option>
+        <option value="ANT">Kimi Antonelli</option>
+        <option value="BEA">Olliver Bearman</option>
+        <option value="GAS">Pierre Gasly</option>
+        <option value="COL">Franco Colapinto</option>
+        <option value="STR">Lance Stroll</option>
+        <option value="LAW">Liam Lawson</option>
+        <option value="HAD">Isack Hadjar</option>
+        <option value="ALB">Alex Albon</option>
+        <option value="BOT">Valtteri Bottas</option>
+        <option value="LIN">Arvid Lindblad</option>
+        <option value="BOR">Gabriel Bortoleto</option>
+        <option value="CAM">Rafael Camara</option>
+    </select>
+
+
+
+        <label for="compare-driver-select">Compare with:</label>
+        <select id="compare-driver-select">
+            <option value="">None</option>
+            <option value="VER">Max Verstappen</option>
+            <option value="LEC">Charles Leclerc</option>
+            <option value="HAM">Lewis Hamilton</option>
+            <option value="PIA">Oscar Piastri</option>
+            <option value="NOR">Lando Norris</option>
+            <option value="ALO">Fernando Alonso</option>
+            <option value="RUS">George Russell</option>
+            <option value="SAI">Carlos Sainz</option>
+            <option value="PER">Sergio Perez</option>
+            <option value="HUL">Nico Hülkenberg</option>
+            <option value="ANT">Kimi Antonelli</option>
+            <option value="BEA">Olliver Bearman</option>
+            <option value="GAS">Pierre Gasly</option>
+            <option value="COL">Franco Colapinto</option>
+            <option value="STR">Lance Stroll</option>
+            <option value="LAW">Liam Lawson</option>
+            <option value="HAD">Isack Hadjar</option>
+            <option value="ALB">Alex Albon</option>
+            <option value="BOT">Valtteri Bottas</option>
+            <option value="LIN">Arvid Lindblad</option>
+            <option value="BOR">Gabriel Bortoleto</option>
+            <option value="CAM">Rafael Camara</option>
+        </select>
+
+    <h2> Driver Throttle Telemetry</h2>
+
+    <div id="driver-throttle-chart"></div>
+
+    <h2> Driver Brake Telemetry</h2>
+
+    <div id="driver-brake-chart"></div>
+
+    <h2> Driver Gear Telemetry</h2>
+
+    <div id="driver-gear-chart"></div>
+
+    <h2> Driver Speed Comparison </h2>
+
+    <div id="driver-comparison-chart"></div>
+
+    <h2> Lap Time Delta Comparison </h2>
+
+    <div id="driver-delta-chart"></div>
+
+    <h2> Circuit Map</h2>
+
+    <div id="circuit-map-chart"></div>
+
+     <div id="playback-control">
+        <button id="play-button">Play</button>
+        <button id="pause-button">Pause</button>
+        <button id="reset-button">Reset</button>
+    </div>
+
+     <select id="playback-speed">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="2">2x</option>
+        <option value="4">4x</option>
+     </select>
+
+</section>
+
+ <input type="range" id="lap-progress" min="0" max="100" value="0" step="1">
+
+ <section class="panel" id="live-telemry">
+
+   <div>
+    <strong>Speed:</strong>
+    <span id="live-speed">0</span> km/h
+</div>
+
+<div>
+    <strong>Throttle:</strong>
+    <span id="live-throttle">0</span> %
+</div>
+
+<div>
+    <strong>Brake:</strong>
+    <span id="live-brake">OFF</span>
+</div>
+
+<div>
+    <strong>Gear:</strong>
+    <span id="live-gear">N/A</span>
+</div>
+</section>
+
+
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}">
+    </script>
+
+</body>
+</html>
+
