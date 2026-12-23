@@ -1,3 +1,54 @@
+:root {
+    --bg-primary: #0B0E14;
+    --bg-card: #151922;
+    --bg-secondary: #1E2430;
+    --border-color: #2D3442;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --accent-color: #E10600;
+    --speed-color: #38BDF8;
+    --throttle-color: #22C55E;
+    --brake-color: #EF4444;
+    --gear-color: #F59E0B;
+    --delta-color: #A855F7;
+    --car-color: #22D3EE;
+    --font-size-sm: 12px;
+    --font-size-base: 14px;
+    --font-size-lg: 18px;
+    --font-size-xl: 22px;
+    --font-size-2x1: 28px;
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+}
+
+h1 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+h2 {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+h3 {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
 
 * {
     margin: 0;
@@ -6,9 +57,13 @@
 }
 
 body {
-    background: #101116;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    padding: 0;
+    margin: 0;
+    line-height: 1.5;
+    font-size: var(--font-size-base);
 }
 
 .header {

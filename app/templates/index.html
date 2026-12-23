@@ -1,15 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>F1 Telemetry Dashboard</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
     <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
 </head>
@@ -56,147 +54,242 @@
             <p id="backend-status">Checking backend...</p>
         </section>
 
+        <section class="panel driver-controls">
 
-	<section class="panel chart-panel">
+            <h2>Driver Selection</h2>
 
-   	 <h2>Fastest Lap Comparison</h2>
+            <div class="driver-controls-grid">
 
-   	 <p id="chart-status">
-       		 Loading race data...
-   	 </p>
+                <div class="control-group">
+                    <!-- Primary driver dropdown -->
+                    <label for="driver-select">Select Driver:</label>
+                    <select id="driver-select">
+                        <option value="VER">Max Verstappen</option>
+                        <option value="LEC">Charles Leclerc</option>
+                        <option value="HAM">Lewis Hamilton</option>
+                        <option value="PIA">Oscar Piastri</option>
+                        <option value="NOR">Lando Norris</option>
+                        <option value="ALO">Fernando Alonso</option>
+                        <option value="RUS">George Russell</option>
+                        <option value="SAI">Carlos Sainz</option>
+                        <option value="PER">Sergio Perez</option>
+                        <option value="HUL">Nico Hülkenberg</option>
+                        <option value="ANT">Kimi Antonelli</option>
+                        <option value="BEA">Olliver Bearman</option>
+                        <option value="GAS">Pierre Gasly</option>
+                        <option value="COL">Franco Colapinto</option>
+                        <option value="STR">Lance Stroll</option>
+                        <option value="LAW">Liam Lawson</option>
+                        <option value="HAD">Isack Hadjar</option>
+                        <option value="ALB">Alex Albon</option>
+                        <option value="BOT">Valtteri Bottas</option>
+                        <option value="LIN">Arvid Lindblad</option>
+                        <option value="BOR">Gabriel Bortoleto</option>
+                        <option value="CAM">Rafael Camara</option>
+                    </select>
+                </div>
 
-   	 <div id="fastest-lap-chart"></div>
+                <div class="control-group">
+                    <!-- Comparison driver dropdown -->
+                    <label for="compare-driver-select">Compare with:</label>
+                    <select id="compare-driver-select">
+                        <option value="">None</option>
+                        <option value="VER">Max Verstappen</option>
+                        <option value="LEC">Charles Leclerc</option>
+                        <option value="HAM">Lewis Hamilton</option>
+                        <option value="PIA">Oscar Piastri</option>
+                        <option value="NOR">Lando Norris</option>
+                        <option value="ALO">Fernando Alonso</option>
+                        <option value="RUS">George Russell</option>
+                        <option value="SAI">Carlos Sainz</option>
+                        <option value="PER">Sergio Perez</option>
+                        <option value="HUL">Nico Hülkenberg</option>
+                        <option value="ANT">Kimi Antonelli</option>
+                        <option value="BEA">Olliver Bearman</option>
+                        <option value="GAS">Pierre Gasly</option>
+                        <option value="COL">Franco Colapinto</option>
+                        <option value="STR">Lance Stroll</option>
+                        <option value="LAW">Liam Lawson</option>
+                        <option value="HAD">Isack Hadjar</option>
+                        <option value="ALB">Alex Albon</option>
+                        <option value="BOT">Valtteri Bottas</option>
+                        <option value="LIN">Arvid Lindblad</option>
+                        <option value="BOR">Gabriel Bortoleto</option>
+                        <option value="CAM">Rafael Camara</option>
+                    </select>
+                </div>
 
-	</section>
+            </div>
 
-	<section class="panel chart-panel">
+        </section>
 
-    <h2>Driver Speed Telemetry</h2>
+        <section class="live-telemetry" id="live-telemry">
 
-    <p id="speed-chart-status">
-        Loading telemetry data...
-    </p>
+            <h2>Live Telemetry</h2>
 
-    <div id="driver-speed-chart"></div>
+            <div class="telemetry-grid">
 
-    <label for="driver-select">Select Driver:</label>
-    <select id="driver-select">
-        <option value="VER">Max Verstappen</option>
-        <option value="LEC">Charles Leclerc</option>
-        <option value="HAM">Lewis Hamilton</option>
-        <option value="PIA">Oscar Piastri</option>
-        <option value="NOR">Lando Norris</option>
-        <option value="ALO">Fernando Alonso</option>
-        <option value="RUS">George Russell</option>
-        <option value="SAI">Carlos Sainz</option>
-        <option value="PER">Sergio Perez</option>
-        <option value="HUL">Nico Hülkenberg</option>
-        <option value="ANT">Kimi Antonelli</option>
-        <option value="BEA">Olliver Bearman</option>
-        <option value="GAS">Pierre Gasly</option>
-        <option value="COL">Franco Colapinto</option>
-        <option value="STR">Lance Stroll</option>
-        <option value="LAW">Liam Lawson</option>
-        <option value="HAD">Isack Hadjar</option>
-        <option value="ALB">Alex Albon</option>
-        <option value="BOT">Valtteri Bottas</option>
-        <option value="LIN">Arvid Lindblad</option>
-        <option value="BOR">Gabriel Bortoleto</option>
-        <option value="CAM">Rafael Camara</option>
-    </select>
+                <!-- Speed Card -->
+                <div class="telemetry-card speed-card">
+
+                    <span class="telemetry-label">Speed</span>
+
+                    <div class="telemetry-reading">
+                        <span class="telemetry-value" id="live-speed">0</span>
+                        <span class="telemetry-unit">km/h</span>
+                    </div>
+
+                </div>
+
+                <!-- Throttle Card -->
+                <div class="telemetry-card throttle-card">
+
+                    <span class="telemetry-label">Throttle</span>
+
+                    <div class="telemetry-reading">
+                        <span class="telemetry-value" id="live-throttle">0</span>
+                        <span class="telemetry-unit">%</span>
+                    </div>
+
+                </div>
+
+                <!-- Brake Card -->
+                <div class="telemetry-card brake-card">
+
+                    <span class="telemetry-label">Brake</span>
+
+                    <div class="telemetry-reading">
+                        <span class="telemetry-value" id="live-brake">OFF</span>
+                    </div>
+
+                </div>
+
+                <!-- Gear Card -->
+                <div class="telemetry-card gear-card">
+
+                    <span class="telemetry-label">Gear</span>
+
+                    <div class="telemetry-reading">
+                        <span class="telemetry-value" id="live-gear">N/A</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="analysis-grid">
+
+        <section class="panel circuit-panel">
+
+            <h2> Circuit Map</h2>
+
+            <div id="circuit-map-chart"></div>
+
+            <div class="playback-container">
+
+                <div class="playback-toolbar">
+                    <div id="playback-control">
+                        <button id="play-button">Play</button>
+                        <button id="pause-button">Pause</button>
+                        <button id="reset-button">Reset</button>
+                    </div>
+
+                    <select id="playback-speed">
+                        <option value="0.5">0.5x</option>
+                        <option value="1" selected>1x</option>
+                        <option value="2">2x</option>
+                        <option value="4">4x</option>
+                    </select>
+
+                </div>
 
 
 
-        <label for="compare-driver-select">Compare with:</label>
-        <select id="compare-driver-select">
-            <option value="">None</option>
-            <option value="VER">Max Verstappen</option>
-            <option value="LEC">Charles Leclerc</option>
-            <option value="HAM">Lewis Hamilton</option>
-            <option value="PIA">Oscar Piastri</option>
-            <option value="NOR">Lando Norris</option>
-            <option value="ALO">Fernando Alonso</option>
-            <option value="RUS">George Russell</option>
-            <option value="SAI">Carlos Sainz</option>
-            <option value="PER">Sergio Perez</option>
-            <option value="HUL">Nico Hülkenberg</option>
-            <option value="ANT">Kimi Antonelli</option>
-            <option value="BEA">Olliver Bearman</option>
-            <option value="GAS">Pierre Gasly</option>
-            <option value="COL">Franco Colapinto</option>
-            <option value="STR">Lance Stroll</option>
-            <option value="LAW">Liam Lawson</option>
-            <option value="HAD">Isack Hadjar</option>
-            <option value="ALB">Alex Albon</option>
-            <option value="BOT">Valtteri Bottas</option>
-            <option value="LIN">Arvid Lindblad</option>
-            <option value="BOR">Gabriel Bortoleto</option>
-            <option value="CAM">Rafael Camara</option>
-        </select>
+                <div class="playback-progress">
 
-    <h2> Driver Throttle Telemetry</h2>
+                    <input type="range" id="lap-progress" min="0" max="100" value="0" step="1">
+                </div>
 
-    <div id="driver-throttle-chart"></div>
+            </div>
 
-    <h2> Driver Brake Telemetry</h2>
+        </section>
 
-    <div id="driver-brake-chart"></div>
 
-    <h2> Driver Gear Telemetry</h2>
 
-    <div id="driver-gear-chart"></div>
 
-    <h2> Driver Speed Comparison </h2>
+        <section class="telemetry-charts">
 
-    <div id="driver-comparison-chart"></div>
+            <article class="panel chart-panel speed-panel">
 
-    <h2> Lap Time Delta Comparison </h2>
+                <h2>Driver Speed Telemetry</h2>
 
-    <div id="driver-delta-chart"></div>
+                <p id="speed-chart-status">
+                    Loading telemetry data...
+                </p>
 
-    <h2> Circuit Map</h2>
+                <div id="driver-speed-chart"></div>
+            </article>
 
-    <div id="circuit-map-chart"></div>
 
-     <div id="playback-control">
-        <button id="play-button">Play</button>
-        <button id="pause-button">Pause</button>
-        <button id="reset-button">Reset</button>
-    </div>
 
-     <select id="playback-speed">
-        <option value="0.5">0.5x</option>
-        <option value="1" selected>1x</option>
-        <option value="2">2x</option>
-        <option value="4">4x</option>
-     </select>
+            <article class="panel chart-panel throttle-panel">
+                <h2> Driver Throttle Telemetry</h2>
 
-</section>
+                <div id="driver-throttle-chart"></div>
+            </article>
 
- <input type="range" id="lap-progress" min="0" max="100" value="0" step="1">
+            <article class="panel chart-panel brake-panel">
 
- <section class="panel" id="live-telemry">
+                <h2> Driver Brake Telemetry</h2>
 
-   <div>
-    <strong>Speed:</strong>
-    <span id="live-speed">0</span> km/h
-</div>
+                <div id="driver-brake-chart"></div>
+            </article>
 
-<div>
-    <strong>Throttle:</strong>
-    <span id="live-throttle">0</span> %
-</div>
+            <article class="panel chart-panel gear-panel">
 
-<div>
-    <strong>Brake:</strong>
-    <span id="live-brake">OFF</span>
-</div>
+                <h2> Driver Gear Telemetry</h2>
 
-<div>
-    <strong>Gear:</strong>
-    <span id="live-gear">N/A</span>
-</div>
-</section>
+                <div id="driver-gear-chart"></div>
+            </article>
+
+        </section>
+
+        </section>       
+        
+        <section class="panel chart-panel">
+
+            <h2>Fastest Lap Comparison</h2>
+
+            <p id="chart-status">
+                Loading race data...
+            </p>
+
+            <div id="fastest-lap-chart"></div>
+
+        </section>
+
+        <section class="comparison-charts">
+
+            <article class="panel chart-panel comparison-panel">
+
+                <h2> Driver Speed Comparison </h2>
+
+                <div id="driver-comparison-chart"></div>
+            </article>
+
+            <article class="panel chart-panel delta-panel">
+                <h2> Lap Time Delta Comparison </h2>
+
+                <div id="driver-delta-chart"></div>
+
+            </article>
+
+        </section>
+
+
+
 
 
 
@@ -206,5 +299,5 @@
     </script>
 
 </body>
-</html>
 
+</html>
